@@ -247,7 +247,7 @@ nav .links a:hover{color:#fff}nav .links a:hover::after{transform:scaleX(1)}
 </style>
 <section id="myth" class="band mythx2">
   <p class="eyebrow">Главный миф про ИИ</p>
-  <div class="mb myth up"><small>Миф</small><p class="pfb"><s>ИИ это кнопка</s><br><s><b>сделай красиво</b></s></p><canvas class="pcv" data-kind="myth" data-text="ИИ это кнопка|*сделай красиво" data-text-m="ИИ это|кнопка|*сделай|*красиво" role="img" aria-label="Миф: ИИ это кнопка сделай красиво"></canvas><p>Просишь пост, получаешь воду. И делаешь вывод, что ИИ не работает.</p></div>
+  <div class="mb myth up"><small>Миф</small><p class="pfb"><s>ИИ это кнопка</s><br><s><b>сделай красиво</b></s></p><canvas class="pcv" data-kind="myth" data-text="ИИ это кнопка|*сделай красиво" data-text-m="ИИ это кнопка|**сделай|**красиво" role="img" aria-label="Миф: ИИ это кнопка сделай красиво"></canvas><p>Просишь пост, получаешь воду. И делаешь вывод, что ИИ не работает.</p></div>
   <div class="mb real up"><small>Реальность</small><p class="pfb pfr">ИИ это твоя команда</p><canvas class="pcv" data-kind="real" data-text="ИИ это твоя команда" role="img" aria-label="Реальность: ИИ это твоя команда"></canvas><p>Он знает тебя, твою нишу и аудиторию и пишет так, будто давно с тобой работает.</p></div>
   <p class="note up">Сегодня я веду <b style="white-space:nowrap">5–6 проектов</b> сразу. Раньше на такое уходили недели.</p>
 </section>
@@ -452,7 +452,7 @@ nav .links a:hover{color:#fff}nav .links a:hover::after{transform:scaleX(1)}
 @media(max-width:860px){.faqwrap{grid-template-columns:minmax(0,1fr)}.faqwrap .side{position:static}.faq details p{padding-right:0}}
 </style>
 <section id="seats" class="band mythx2 seatsx">
-  <div class="mb real up"><small>Оффер</small><p class="pfb pfr">Всего 80 мест</p><canvas class="pcv" data-kind="real" data-text="Всего|*80 мест" role="img" aria-label="Всего 80 мест на этом потоке"></canvas>
+  <div class="mb real up"><p class="pfb pfr">Всего 80 мест</p><canvas class="pcv" data-kind="real" data-text="Всего|*80 мест" role="img" aria-label="Всего 80 мест на этом потоке"></canvas>
     <div class="seatbox"><p class="seats" data-seats="short"><i></i><span>Места на этом потоке ограничены</span></p><div class="seatbar" hidden><b></b></div></div>
     <p>Цена 20 000 ₽ только для первых 80 учеников этого потока.</p>
   </div>
@@ -1299,7 +1299,7 @@ nav b{letter-spacing:.12em}
   const font = (s, w) => `${w} ${s}px Unbounded, "Arial Black", sans-serif`;
   let size = o.maxSize, lines = [];
   if (text.includes('|')) {
-   const parts = text.split('|').map(l => l[0] === '*' ? { t: l.slice(1), k: 1.32, w: 700 } : { t: l, k: 1, w: 500 });
+   const parts = text.split('|').map(l => l.startsWith('**') ? { t: l.slice(2), k: 2.1, w: 700 } : l[0] === '*' ? { t: l.slice(1), k: 1.32, w: 700 } : { t: l, k: 1, w: 500 });
    for (; size > 8; size *= 0.94) {
     let ok = true, hsum = 0;
     for (const p of parts) { x.font = font(size * p.k, p.w); if (x.measureText(p.t).width > W * 0.94) ok = false; hsum += size * p.k * 1.14; }
@@ -1510,6 +1510,17 @@ nav b{letter-spacing:.12em}
   requestAnimationFrame(loop);
  });
  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(buildAll, 250); });
+ if (window.ResizeObserver) {
+  const ro = new ResizeObserver(es => {
+   for (const e of es) {
+    const s = swarms.find(x => x.cv === e.target); if (!s) continue;
+    const r = e.target.getBoundingClientRect();
+    if (s.W && Math.abs(r.width - s.W) < 2 && Math.abs(r.height - s.H) < 2) continue;
+    clearTimeout(s.rz); s.rz = setTimeout(() => { try { s.build(); } catch (er) {} }, 120);
+   }
+  });
+  swarms.forEach(s => ro.observe(s.cv));
+ }
 }
 </script>
 
@@ -1550,7 +1561,7 @@ nav b{letter-spacing:.12em}
 .res3 .case img{grid-row:auto;grid-column:auto;width:64px;animation:bob 5.5s ease-in-out infinite alternate}
 .res3 .case b{font-size:clamp(28px,2.5vw,38px)}
 .res3 .case p{grid-column:auto}
-@media(max-width:600px){.mb canvas{height:250px}.mb.myth canvas{height:340px}}
+@media(max-width:600px){.mb canvas{height:250px}.mb.myth canvas{height:310px}}
 @media(max-width:900px){.res3{grid-template-columns:minmax(0,1fr)}.res3 .case b{font-size:clamp(28px,8vw,36px)}}
 </style>
 <style>
@@ -1627,7 +1638,7 @@ footer .frow{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
  document.querySelectorAll('.buy').forEach(a=>a.addEventListener('click',()=>window.goal&&goal('buy')));
 }
 </script>
-<script src="seats.js?v=190427"></script>
+<script src="seats.js?v=191004"></script>
 <script>
 {
  const S = window.SEATS || { total: 80, taken: 0 };
