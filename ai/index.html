@@ -60,6 +60,13 @@ p,li{text-wrap:pretty}p{margin:0}a{color:inherit}img{max-width:100%}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.up,.hair{opacity:1;translate:none;transform:none}.old::after{transform:rotate(-7deg) scaleX(1)}}
 [data-count]{font-style:normal}
 </style>
+<style>
+.mythx2 .pfb{display:none;margin:18px 0 6px;font:500 clamp(30px,6vw,64px)/1.15 Unbounded,"Arial Black",sans-serif;letter-spacing:-.01em;color:#a3a8b6}
+.mythx2 .pfb b{font-weight:700;font-size:1.2em}
+.mythx2 .pfb s{text-decoration-color:#5b8cff;text-decoration-thickness:.06em}
+.mythx2 .pfr{background:linear-gradient(90deg,#3D7BFF,#8B6BFF 60%,#DCE6FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mythx2 .mb.nofx .pfb{display:block}.mythx2 .mb.nofx canvas{display:none}
+</style>
 </head>
 <body>
 
@@ -186,7 +193,7 @@ nav .links a:hover{color:#fff}nav .links a:hover::after{transform:scaleX(1)}
   <p class="eyebrow">Автор курса</p>
   <div class="authgrid">
   <div class="aport" aria-hidden="true">
-    <div class="ism"><img src="assets/ismail.jpg" alt=""><video src="assets/ismail.mp4" poster="assets/ismail.jpg" autoplay muted loop playsinline></video></div>
+    <div class="ism"><img src="assets/ismail.jpg" alt="Исмаил Мустабиров" width="704" height="880" loading="lazy" decoding="async"></div>
     <div class="fog"><i></i><i></i><i></i><i></i></div>
   </div>
   <div class="bento">
@@ -218,8 +225,8 @@ nav .links a:hover{color:#fff}nav .links a:hover::after{transform:scaleX(1)}
 </style>
 <section id="myth" class="band mythx2">
   <p class="eyebrow">Главный миф про ИИ</p>
-  <div class="mb myth up"><small>Миф</small><canvas class="pcv" data-kind="myth" data-text="ИИ это кнопка|*сделай красиво" data-text-m="ИИ это|кнопка|*сделай|*красиво" role="img" aria-label="Миф: ИИ это кнопка сделай красиво"></canvas><p>Просишь пост, получаешь воду. И делаешь вывод, что ИИ не работает.</p></div>
-  <div class="mb real up"><small>Реальность</small><canvas class="pcv" data-kind="real" data-text="ИИ это твоя команда" role="img" aria-label="Реальность: ИИ это твоя команда"></canvas><p>Он знает тебя, твою нишу и аудиторию и пишет так, будто давно с тобой работает.</p></div>
+  <div class="mb myth up"><small>Миф</small><p class="pfb"><s>ИИ это кнопка</s><br><s><b>сделай красиво</b></s></p><canvas class="pcv" data-kind="myth" data-text="ИИ это кнопка|*сделай красиво" data-text-m="ИИ это|кнопка|*сделай|*красиво" role="img" aria-label="Миф: ИИ это кнопка сделай красиво"></canvas><p>Просишь пост, получаешь воду. И делаешь вывод, что ИИ не работает.</p></div>
+  <div class="mb real up"><small>Реальность</small><p class="pfb pfr">ИИ это твоя команда</p><canvas class="pcv" data-kind="real" data-text="ИИ это твоя команда" role="img" aria-label="Реальность: ИИ это твоя команда"></canvas><p>Он знает тебя, твою нишу и аудиторию и пишет так, будто давно с тобой работает.</p></div>
   <p class="note up">Сегодня я веду <b style="white-space:nowrap">5–6 проектов</b> сразу. Раньше на такое уходили недели.</p>
 </section>
 
@@ -889,7 +896,7 @@ nav b{letter-spacing:.12em}
     const orbMat = new T.ShaderMaterial({
       uniforms: { uT: { value: 0 } },
       vertexShader: 'varying vec3 vN; varying vec3 vV; varying vec3 vP; void main(){ vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position,1.0); vV = normalize(-mv.xyz); vP = normal; gl_Position = projectionMatrix * mv; }',
-      fragmentShader: 'uniform float uT; varying vec3 vN; varying vec3 vV; varying vec3 vP; void main(){ float f = 1.0 - max(dot(vN, vV), 0.0); float band = 0.5 + 0.5 * sin(vP.y * 3.0 + vP.x * 2.0 + uT * 0.7); vec3 blue = vec3(0.26, 0.50, 1.0); vec3 vio = vec3(0.60, 0.44, 1.0); vec3 ice = vec3(0.88, 0.93, 1.0); vec3 col = mix(blue, vio, band); vec3 L1 = normalize(vec3(-0.5, 0.65, 0.6)); vec3 L2 = normalize(vec3(sin(uT*0.6)*0.8, 0.2, 0.7)); float s1 = pow(max(dot(vN, L1), 0.0), 26.0); float s2 = pow(max(dot(vN, L2), 0.0), 40.0); float a = 0.025 + pow(f, 2.4) * 0.26 + s1 * 0.45 + s2 * 0.65; col = mix(col, ice, clamp(s1 + s2, 0.0, 1.0)); gl_FragColor = vec4(col * a, a); }',
+      fragmentShader: 'uniform float uT; varying vec3 vN; varying vec3 vV; varying vec3 vP; void main(){ float f = 1.0 - max(dot(vN, vV), 0.0); float band = 0.5 + 0.5 * sin(vP.y * 3.0 + vP.x * 2.0 + uT * 0.7); vec3 blue = vec3(0.26, 0.50, 1.0); vec3 vio = vec3(0.60, 0.44, 1.0); vec3 ice = vec3(0.88, 0.93, 1.0); vec3 col = mix(blue, vio, band); vec3 L1 = normalize(vec3(-0.5, 0.65, 0.6)); vec3 L2 = normalize(vec3(sin(uT*0.6)*0.8, 0.2, 0.7)); float s1 = pow(max(dot(vN, L1), 0.0), 18.0); float s2 = pow(max(dot(vN, L2), 0.0), 24.0); float a = 0.03 + pow(f, 2.4) * 0.22 + s1 * 0.12 + s2 * 0.14; col = mix(col, ice, clamp((s1 + s2) * 0.5, 0.0, 1.0)); gl_FragColor = vec4(col * a, a); }',
       transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide
     });
     const orb = new T.Mesh(gemGeo, orbMat);
@@ -898,7 +905,7 @@ nav b{letter-spacing:.12em}
     const edgeMat = new T.ShaderMaterial({
       uniforms: { uT: { value: 0 } },
       vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
-      fragmentShader: 'uniform float uT; varying vec3 vP; void main(){ float run = pow(0.5 + 0.5 * sin(dot(vP, vec3(1.7, 2.3, 1.1)) * 1.6 - uT * 2.2), 14.0); float a = 0.32 + run * 0.9; vec3 col = mix(vec3(0.72, 0.80, 1.0), vec3(1.0), run); gl_FragColor = vec4(col * a, a); }',
+      fragmentShader: 'uniform float uT; varying vec3 vP; void main(){ float run = pow(0.5 + 0.5 * sin(dot(vP, vec3(1.7, 2.3, 1.1)) * 1.6 - uT * 1.1), 18.0); float a = 0.3 + run * 0.22; vec3 col = mix(vec3(0.74, 0.82, 1.0), vec3(0.95, 0.97, 1.0), run); gl_FragColor = vec4(col * a, a); }',
       transparent: true, depthWrite: false, blending: T.AdditiveBlending
     });
     gem.add(new T.LineSegments(new T.EdgesGeometry(gemGeo), edgeMat));
@@ -954,7 +961,7 @@ nav b{letter-spacing:.12em}
       if (seenV.has(k)) continue; seenV.add(k);
       const g3 = sprite(starTex, 0xffffff, 0.01, 1);
       g3.position.set(gv.getX(i), gv.getY(i), gv.getZ(i));
-      g3.userData = { ph: Math.random() * 6.28, sp: 0.45 + Math.random() * 0.7, sz: 0.5 + Math.random() * 0.45 };
+      g3.userData = { ph: Math.random() * 6.28, sp: 0.25 + Math.random() * 0.35, sz: 0.22 + Math.random() * 0.22 };
       gem.add(g3); glints.push(g3);
     }
 
@@ -1070,7 +1077,7 @@ nav b{letter-spacing:.12em}
       root.rotation.y = rotY + cx;
       root.rotation.x = rotX + cy;
 
-      orbMat.uniforms.uT.value = tt; galaxy.rotation.y = -tt * 0.32; pring.rotation.y = tt * 0.08; gem.rotation.y = tt * 0.16; gem.rotation.x = 0.35 + Math.sin(tt * 0.21) * 0.12; edgeMat.uniforms.uT.value = tt;
+      orbMat.uniforms.uT.value = tt; galaxy.rotation.y = -tt * 0.32; pring.rotation.y = tt * 0.08; gem.rotation.y = tt * 0.11; gem.rotation.x = 0.35 + Math.sin(tt * 0.21) * 0.12; edgeMat.uniforms.uT.value = tt;
       for (const r of rings) r.line.rotation.y = -(r.base + tt * r.speed);
       for (const g4 of glints) { const f = Math.max(0, Math.sin(tt * g4.userData.sp + g4.userData.ph)) ** 16; const sz = g4.userData.sz * f * e; g4.scale.set(sz + 0.001, sz + 0.001, 1); }
       dust.rotation.y = tt * 0.02; gdust.rotation.y = -tt * 0.03; bokeh.rotation.y = -tt * 0.012;
@@ -1355,9 +1362,15 @@ nav b{letter-spacing:.12em}
 
  // 1. Myth and reality: two phrases, each one forms on its own
  document.querySelectorAll('.pcv').forEach(cv => {
-  const S = new Swarm(cv), real = cv.dataset.kind === 'real', text = (small && cv.dataset.textM) || cv.dataset.text;
+  const fail = () => cv.parentNode.classList.add('nofx');
+  let S;
+  try { S = new Swarm(cv); if (!S.g) throw 0; } catch (e) { fail(); return; }
+  const  real = cv.dataset.kind === 'real', text = (small && cv.dataset.textM) || cv.dataset.text;
   S.build = () => { S.resize(); S.setShapes([sampleText(text, S.W, S.H, { max: small ? 4200 : 5200, maxSize: S.H * 0.4, strike: !real, color: (x, y, strike) => real ? grad(BLUE, x) : strike ? grad(BLUE, 0.15 + x * 0.3) : grad(GREY, x) })]); };
+  const b0 = S.build;
+  S.build = () => { try { b0(); } catch (e) { S.P = []; } };
   S.update = () => {};
+  new IntersectionObserver(es => { if (es[0].isIntersecting) { if (!S.P.length) S.build(); setTimeout(() => { if (!S.P.length) { S.build(); if (!S.P.length) fail(); } }, 2500); } }, { threshold: 0.2 }).observe(cv);
   swarms.push(S);
  });
 
@@ -1435,7 +1448,7 @@ nav b{letter-spacing:.12em}
   };
  }
 
- const buildAll = () => { swarms.forEach(s => s.build()); if (H.build) H.build(); };
+ const buildAll = () => { swarms.forEach(s => { try { s.build(); } catch (e) {} }); try { if (H.build) H.build(); } catch (e) {} };
  const wait = ms => new Promise(r => setTimeout(r, ms));
  const fontsReady = document.fonts ? document.fonts.ready : Promise.resolve();
  const ready = Promise.race([Promise.all([fontsReady, himg && !himg.complete ? new Promise(r => { himg.onload = r; himg.onerror = r; }) : Promise.resolve()]), wait(1500)]);
@@ -1446,7 +1459,7 @@ nav b{letter-spacing:.12em}
   swarms.forEach(s => s.update());
   const loop = now => {
    if (!document.hidden) {
-    for (const s of swarms) if (s.live) { s.update(); s.frame(now); }
+    for (const s of swarms) if (s.live && s.P.length) { try { s.update(); s.frame(now); } catch (e) {} }
     if (H.frame) H.frame(now);
    }
    requestAnimationFrame(loop);
@@ -1538,8 +1551,9 @@ footer{padding-bottom:30px!important}
 /* ===== v13: smaller, softer portrait ===== */
 .aport{height:auto;width:100%;max-width:440px;aspect-ratio:4/5;margin:0 auto}
 .aport .ism{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 84%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 84%,transparent 100%);mask-composite:intersect;border-radius:28px}
-.aport .ism img,.aport .ism video{object-position:50% 34%}
-.aport .fog{opacity:.25}
+.aport .ism{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
+.aport .ism img{object-position:50% 50%;filter:contrast(1.04) brightness(.96)}
+.aport .fog{opacity:.3;-webkit-mask-image:radial-gradient(ellipse 60% 58% at 50% 45%,transparent 42%,#000 82%);mask-image:radial-gradient(ellipse 60% 58% at 50% 45%,transparent 42%,#000 82%)}
 @media(max-width:900px){.aport{max-width:300px;height:auto;margin:0 auto 8px}}
 </style>
 <style>
