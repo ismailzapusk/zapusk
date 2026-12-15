@@ -67,6 +67,7 @@ p,li{text-wrap:pretty}p{margin:0}a{color:inherit}img{max-width:100%}
 .mythx2 .pfr{background:linear-gradient(90deg,#3D7BFF,#8B6BFF 60%,#DCE6FF);-webkit-background-clip:text;background-clip:text;color:transparent}
 .mythx2 .mb.nofx .pfb{display:block}.mythx2 .mb.nofx canvas{display:none}
 </style>
+<style>.ftop .fnow{display:none}.fsticky.nofx .ftop .fnow{display:inline}.fsticky.nofx .fcv{display:none}</style>
 </head>
 <body>
 
@@ -896,7 +897,7 @@ nav b{letter-spacing:.12em}
     const orbMat = new T.ShaderMaterial({
       uniforms: { uT: { value: 0 } },
       vertexShader: 'varying vec3 vN; varying vec3 vV; varying vec3 vP; void main(){ vN = normalize(normalMatrix * normal); vec4 mv = modelViewMatrix * vec4(position,1.0); vV = normalize(-mv.xyz); vP = normal; gl_Position = projectionMatrix * mv; }',
-      fragmentShader: 'uniform float uT; varying vec3 vN; varying vec3 vV; varying vec3 vP; void main(){ float f = 1.0 - max(dot(vN, vV), 0.0); float band = 0.5 + 0.5 * sin(vP.y * 3.0 + vP.x * 2.0 + uT * 0.7); vec3 blue = vec3(0.26, 0.50, 1.0); vec3 vio = vec3(0.60, 0.44, 1.0); vec3 ice = vec3(0.88, 0.93, 1.0); vec3 col = mix(blue, vio, band); vec3 L1 = normalize(vec3(-0.5, 0.65, 0.6)); vec3 L2 = normalize(vec3(sin(uT*0.6)*0.8, 0.2, 0.7)); float s1 = pow(max(dot(vN, L1), 0.0), 18.0); float s2 = pow(max(dot(vN, L2), 0.0), 24.0); float a = 0.03 + pow(f, 2.4) * 0.22 + s1 * 0.12 + s2 * 0.14; col = mix(col, ice, clamp((s1 + s2) * 0.5, 0.0, 1.0)); gl_FragColor = vec4(col * a, a); }',
+      fragmentShader: 'uniform float uT; varying vec3 vN; varying vec3 vV; varying vec3 vP; void main(){ float f = 1.0 - max(dot(vN, vV), 0.0); float band = 0.5 + 0.5 * sin(vP.y * 3.0 + vP.x * 2.0 + uT * 0.7); vec3 blue = vec3(0.26, 0.50, 1.0); vec3 vio = vec3(0.60, 0.44, 1.0); vec3 ice = vec3(0.88, 0.93, 1.0); vec3 col = mix(blue, vio, band); vec3 L1 = normalize(vec3(-0.5, 0.65, 0.6)); vec3 L2 = normalize(vec3(sin(uT*0.6)*0.8, 0.2, 0.7)); float s1 = pow(max(dot(vN, L1), 0.0), 26.0); float s2 = pow(max(dot(vN, L2), 0.0), 40.0); float dif = max(dot(vN, L1), 0.0); float a = 0.03 + dif * 0.09 + pow(f, 2.3) * 0.3 + s1 * 0.3 + s2 * 0.4; col = mix(col, ice, clamp((s1 + s2) * 0.8, 0.0, 1.0)); gl_FragColor = vec4(col * a, a); }',
       transparent: true, depthWrite: false, blending: T.AdditiveBlending, side: T.DoubleSide
     });
     const orb = new T.Mesh(gemGeo, orbMat);
@@ -1376,14 +1377,17 @@ nav b{letter-spacing:.12em}
 
  // 3. Final: КОМАНДА turns into the price
  const fcv = document.querySelector('.fcv');
- if (fcv) {
-  const S = new Swarm(fcv), wrap = document.querySelector('.fwrap'), st = document.querySelector('.fsticky');
+ let S0 = null; if (fcv) { try { S0 = new Swarm(fcv); if (!S0.g) S0 = null; } catch (e) { S0 = null; } if (!S0) fcv.closest('.fsticky').classList.add('nofx'); }
+ if (fcv && S0) {
+  const S = S0, wrap = document.querySelector('.fwrap'), st = document.querySelector('.fsticky');
   S.build = () => {
    S.resize();
    const A = sampleText('КОМАНДА', S.W, S.H, { max: small ? 2400 : 3800, maxSize: S.H * 0.62, color: x => grad(BLUE, x) });
    const B = sampleText('20\u00a0000\u00a0₽', S.W, S.H, { max: small ? 2400 : 3800, maxSize: S.H * 0.6, color: x => grad([hex('#DCE6FF'), hex('#5B8CFF'), hex('#8B6BFF')], x) });
    S.setShapes([A, B]);
   };
+  const b1 = S.build; S.build = () => { try { b1(); } catch (e) { S.P = []; } };
+  setTimeout(() => { if (!S.P.length) st.classList.add('nofx'); }, 4000);
   S.update = () => {
    if (S.auto) return;
    const r = fcv.getBoundingClientRect();
@@ -1551,8 +1555,8 @@ footer{padding-bottom:30px!important}
 /* ===== v13: smaller, softer portrait ===== */
 .aport{height:auto;width:100%;max-width:440px;aspect-ratio:4/5;margin:0 auto}
 .aport .ism{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 84%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 14%,#000 86%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%,#000 84%,transparent 100%);mask-composite:intersect;border-radius:28px}
-.aport .ism{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 13%,#000 87%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%)}
-.aport .ism img{object-position:50% 50%;filter:contrast(1.04) brightness(.96)}
+.aport .ism{border-radius:0;-webkit-mask-image:radial-gradient(ellipse 54% 58% at 50% 47%,#000 58%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%);mask-image:radial-gradient(ellipse 54% 58% at 50% 47%,#000 58%,transparent 100%),linear-gradient(180deg,transparent 0,#000 12%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.aport .ism img{object-position:50% 50%;filter:grayscale(.28) saturate(.85) brightness(.8) contrast(.96)}
 .aport .fog{opacity:.3;-webkit-mask-image:radial-gradient(ellipse 60% 58% at 50% 45%,transparent 42%,#000 82%);mask-image:radial-gradient(ellipse 60% 58% at 50% 45%,transparent 42%,#000 82%)}
 @media(max-width:900px){.aport{max-width:300px;height:auto;margin:0 auto 8px}}
 </style>
