@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Рилсы: памятка</title>
+<meta name="claude:search" content="Памятка о том, как делать рилсы и карусели: хук, боль, история, польза, призыв. Переключатель показывает версию для сестёр (без лица и голоса) или для братьев (съёмка на камеру). Внутри примеры хуков с копированием, промпт для проверки сценария и чек-лист перед публикацией. Сиреневый стиль, крупные заголовки.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f5f1ff;--card:#fff;--ink:#121019;--mute:#5b5672;--v:#5b36d9;--soft:#e9e1ff;--line:#ddd3f7;--red:#cf1f3a;--sh:0 14px 36px #4c2eaa1c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#100a22;--card:#1c1436;--ink:#f1edff;--mute:#b3a9d3;--v:#b9a3ff;--soft:#2b1f52;--line:#382a63;--red:#ff7d8f;--sh:none}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#100a22;--card:#1c1436;--ink:#f1edff;--mute:#b3a9d3;--v:#b9a3ff;--soft:#2b1f52;--line:#382a63;--red:#ff7d8f;--sh:none}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 Montserrat,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",Impact,sans-serif;font-weight:700;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,5.4vw,50px);line-height:1.1;text-transform:uppercase}
+h3{font-size:22px;line-height:1.25;font-weight:600}
+p{margin:0;max-width:68ch}
+.in{max-width:1160px;margin:0 auto;padding-inline:20px}
+section{padding:60px 0}section>.in{display:grid;gap:26px}
+.lead{font-size:17px;color:var(--mute)}
+.card{background:var(--card);border-radius:24px;padding:24px;box-shadow:var(--sh)}
+.big{background:linear-gradient(125deg,#7d58f5,#5f3ae0 50%,#4a27c0);color:#fff;border-radius:24px;padding:26px 28px;font-size:18px;font-weight:600;line-height:1.45}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:5px 13px;border-radius:99px;background:var(--soft);color:var(--v);justify-self:start}
+button{font:700 14px/1.2 Montserrat,sans-serif;min-height:44px;border:0;border-radius:99px;cursor:pointer;padding:10px 18px}
+.cp{background:var(--soft);color:var(--v)}
+:focus-visible{outline:3px solid #9c80ff;outline-offset:2px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.red{color:var(--red)}
+[hidden]{display:none!important}
+.r{position:fixed;top:0;left:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}
+#ws:checked~[data-for=b],#ws:checked~* [data-for=b],#wb:checked~[data-for=s],#wb:checked~* [data-for=s]{display:none!important}
+#ws:checked~* .tag.w,#wb:checked~* .tag.w{display:none}
+label{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+@media(max-width:760px){.g2{grid-template-columns:minmax(0,1fr)}section{padding:44px 0}.card{padding:20px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<input class="r" type="radio" name="who" id="ws" aria-label="Я сестра"><input class="r" type="radio" name="who" id="wb" aria-label="Я брат"><input class="r" type="radio" name="who" id="wa" aria-label="Показать всё" checked><input class="r" type="radio" name="part" id="p0" aria-label="Хук" checked><input class="r" type="radio" name="part" id="p1" aria-label="Усиль боль"><input class="r" type="radio" name="part" id="p2" aria-label="История"><input class="r" type="radio" name="part" id="p3" aria-label="Польза"><input class="r" type="radio" name="part" id="p4" aria-label="Призыв">
+
+<style>
+.hero{background:radial-gradient(700px 500px at 82% 40%,#5a34c8 0,#5a34c800 70%),#12072f;color:#fff;padding:44px 0 52px}
+.hero .in{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(40px,7vw,76px);line-height:1.06;text-transform:uppercase}
+.hero .l{display:grid;gap:22px}
+.hero p{color:#e6ddff;font-size:18px}
+.who{display:flex;flex-wrap:wrap;gap:8px}
+.who label{font-weight:700;font-size:15px;line-height:1.2;min-height:46px;border-radius:99px;cursor:pointer;padding:13px 18px;background:#ffffff1f;color:#fff;border:1px solid #ffffff4d}
+.show{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px;align-items:center}
+.ph{aspect-ratio:9/17;border-radius:32px;border:7px solid #05020f;outline:1px solid #ffffff40;overflow:hidden;position:relative;background:#2a1a5e}
+.ph svg{position:absolute;inset:0;width:100%;height:100%}
+.ph .sc{position:absolute;inset:20% 7% auto;background:#fff;color:#121019;border-radius:12px;padding:12px 10px;font-weight:800;font-size:clamp(15px,1.5vw,18px);line-height:1.28;text-align:center}
+.ph b{color:#cf1f3a}
+.parts{display:grid;gap:6px}
+.parts label{display:block;cursor:pointer;font-weight:700;line-height:1.2;text-align:left;border-radius:16px;background:#ffffff12;color:#fff;padding:10px 14px;font-size:16px}
+.parts small{display:block;font-weight:500;font-size:13px;color:#d3c6ff;margin-top:3px;line-height:1.35}
+
+#wb:checked~.hero .ds{display:none}.hero .db{display:none!important}#wb:checked~.hero .ds{display:none!important}#wb:checked~#p0:checked~.hero .db.s0,#wb:checked~#p1:checked~.hero .db.s1,#wb:checked~#p2:checked~.hero .db.s2,#wb:checked~#p3:checked~.hero .db.s3,#wb:checked~#p4:checked~.hero .db.s4{display:block!important}
+.cap{font-size:13px!important;color:#c5b6f5!important;grid-column:1/-1}
+#wb:checked~.hero .note,.lap,.sc{display:none}#wb:checked~.hero .lap{display:block}
+#p0:checked~.hero .s0,#p1:checked~.hero .s1,#p2:checked~.hero .s2,#p3:checked~.hero .s3,#p4:checked~.hero .s4{display:block}
+#ws:checked~.hero [for=ws],#wb:checked~.hero [for=wb],#wa:checked~.hero [for=wa],#p0:checked~.hero [for=p0],#p1:checked~.hero [for=p1],#p2:checked~.hero [for=p2],#p3:checked~.hero [for=p3],#p4:checked~.hero [for=p4]{background:#fff;color:#4a27c0}#p0:checked~.hero [for=p0] small,#p1:checked~.hero [for=p1] small,#p2:checked~.hero [for=p2] small,#p3:checked~.hero [for=p3] small,#p4:checked~.hero [for=p4] small{color:#4d4762}
+#ws:focus-visible~.hero [for=ws],#wb:focus-visible~.hero [for=wb],#wa:focus-visible~.hero [for=wa],#p0:focus-visible~.hero [for=p0],#p1:focus-visible~.hero [for=p1],#p2:focus-visible~.hero [for=p2],#p3:focus-visible~.hero [for=p3],#p4:focus-visible~.hero [for=p4]{outline:3px solid #9c80ff;outline-offset:2px}
+@media(max-width:960px){.hero .in{grid-template-columns:minmax(0,1fr)}.show{max-width:540px}}
+</style>
+<section class="hero"><div class="in">
+  <div class="l">
+    <h1>Рилсы: памятка</h1>
+    <p>Открывай её каждый раз, когда пишешь сценарий, и ещё раз перед публикацией. Здесь собрано то, что мы постоянно повторяем на разборах ваших рилсов.</p>
+    <p><b>Человек должен узнать в рилсе себя.</b> Если за первые три секунды этого не случилось, он листает дальше.</p>
+    <div class="who" role="group" aria-label="Для кого памятка">
+      <label for="ws">Я сестра</label><label for="wb">Я брат</label><label for="wa">Показать всё</label>
+    </div>
+  </div>
+  <div class="show">
+    <div class="ph" aria-live="polite">
+      <svg viewBox="0 0 90 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <rect width="90" height="170" fill="#8f78d6"/><rect x="12" y="8" width="66" height="104" fill="#f3e3d0"/><circle cx="58" cy="78" r="11" fill="#ffc37a"/><path d="M12 98q16-12 32-4t34-6v24H12z" fill="#b79ae0"/><path d="M45 8v104M12 58h66" stroke="#fff" stroke-width="2.4"/><path d="M4 2h22q-2 60-10 116H4zM86 2H64q2 60 10 116h12z" fill="#fff" opacity=".72"/><path d="M11 4q0 60-3 112M18 4q-1 60-5 112M79 4q0 60 3 112M72 4q1 60 5 112" stroke="#cdbdf3" fill="none"/><rect y="124" width="90" height="46" fill="#4b2f8f"/><rect y="124" width="90" height="3" fill="#6d4cc0"/>
+        <path d="M58 122h20v9q0 8-10 8t-10-8z" fill="#fff"/><path d="M78 125q7 0 5 6t-7 4" stroke="#fff" stroke-width="2" fill="none"/><ellipse cx="68" cy="122" rx="10" ry="2.4" fill="#9a4f2a"/><path d="M64 116q-3-5 0-9M71 116q-3-5 0-9" stroke="#fff" stroke-width="1.4" fill="none" opacity=".8"/>
+        <g class="note"><path d="M10 134l22-5 18 5-22 7z" fill="#fff"/><path d="M10 134v3l18 7v-3zM28 144l22-7v-3l-22 7z" fill="#cdbdf3"/><path d="M16 134l13-3M20 136l13-3M24 138l13-3" stroke="#9d86dd"/></g>
+        <g class="lap"><rect x="12" y="110" width="36" height="24" rx="2" fill="#1b1330"/><rect x="14" y="112" width="32" height="20" fill="#b9a3ff"/><path d="M18 117h14M18 121h22M18 125h18" stroke="#fff" stroke-width="1.6"/><path d="M8 134h44l3 5H5z" fill="#d9d0f2"/></g>
+      </svg>
+      <div class="sc s0 ds">Как мусульманке <b>успевать всё?</b></div><div class="sc s0 db">Что ты <b>теряешь</b>, пока у тебя нет сайта?</div><div class="sc s1 ds">Дети, дом, учёба. Вечером хочется только <b>закрыть глаза и уснуть</b></div><div class="sc s1 db">Клиент ищет тебя, не находит и <b>уходит к другому</b></div><div class="sc s2 ds">Я тоже так жила. <b>Но</b> однажды…<br>[твой момент]</div><div class="sc s2 db">Сижу в кофейне и думаю: <b>почему</b> у них нет сайта?<br>[твоя история]</div><div class="sc s3 ds">Вот что я поменяла в своём дне:<br>[один твой совет]</div><div class="sc s3 db">Вот с чего начать:<br>[один твой совет]</div><div class="sc s4 ds">Напиши слово <b>«ДЕНЬ»</b>, и я пришлю свой распорядок</div><div class="sc s4 db">Напиши слово <b>«САЙТ»</b>, и я покажу пример</div>
+    </div>
+    <div class="parts" id="parts"><label for="p0">Хук<small>первые 3 секунды, боль</small></label><label for="p1">Усиль боль<small>человек узнаёт себя</small></label><label for="p2">История<small>твоя, через «но» и «поэтому»</small></label><label for="p3">Польза<small>один приём или совет</small></label><label for="p4">Призыв<small>кодовое слово или шапка</small></label></div>
+    <p class="cap">Нажимай на части и смотри, как меняется экран. Это учебный пример: историю и цифры бери только свои.</p>
+  </div>
+</div></section>
+
+<style>
+nav{background:var(--card);border-bottom:1px solid var(--line)}
+nav .in{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;padding:16px 12px;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}nav a:hover{color:var(--v)}
+@media(min-width:900px){nav{position:sticky;top:0;z-index:5}}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:6px 26px;padding:20px 0;border-top:1px solid var(--line)}
+.pair:first-child{border:0;padding-top:0}.pair:last-child{padding-bottom:0}
+.pair s{color:var(--mute);text-decoration:none}.pair s::before,.pair b::before{display:block;font-size:13px;font-weight:700;margin-bottom:2px}.pair s::before{content:'Слабо';color:var(--red)}.pair b::before{content:'Сильно';color:var(--v)}
+.pair b{font-size:18px;line-height:1.35}
+.pair p{grid-column:1/-1;font-size:15px;color:var(--mute)}
+.hk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hk>div{background:var(--card);border-radius:18px;padding:14px 14px 14px 20px;display:flex;gap:12px;align-items:center;justify-content:space-between;font-weight:600;box-shadow:var(--sh)}
+.hk button{flex:none}
+@media(max-width:760px){.pair,.hk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<nav aria-label="Разделы"><div class="in"><a href="#huk">Хук</a><a href="#tekst">Текст</a><a href="#bez-lica" data-for="s">Без лица и голоса</a><a href="#kamera" data-for="b">На камеру</a><a href="#karusel">Карусель</a><a href="#prizyv">Призыв</a><a href="#kontent">Что чередовать</a><a href="#itog">Залетело или нет</a><a href="#chek">Чек-лист</a></div></nav>
+
+<section id="huk"><div class="in">
+  <h2>Хук: начни с боли</h2>
+  <p class="lead">У тебя три секунды. С истории начинать можно, но только если первая фраза сразу бросает человека в самое пекло. Во всех остальных случаях сначала боль, потом история.</p>
+  <div class="card" id="pairs"><div class="pair"><s>Курс за 3000 рублей изменил мою жизнь</s><b>Курсы в интернете не работают. Так я и думаю, пока не покупаю один за 3000 рублей</b><p>От похвалы курсу все устали. С сомнением человек согласен, поэтому остаётся.</p></div><div class="pair" data-for="s"><s>В декрете я не искала работу. Я искала способ не уходить от детей</s><b>Как маме в декрете найти работу и не уходить от детей?</b><p>Боль та же, но думать над фразой не надо.</p></div><div class="pair" data-for="s"><s>В этой истории расскажу про свои первые деньги</s><b>Меня нигде не брали на работу. Как я заработала первые [сумма]?</b><p>Вступление убрали, с двух ног зашли в историю.</p></div><div class="pair" data-for="s"><s>Многие сёстры тратят время на бесполезные вещи</s><b>Как мусульманке успевать всё: дом, детей, учёбу и себя?</b><p>Было поучение, стала боль.</p></div><div class="pair"><s>Какая же это риба, если ученица не переплачивает ни рубля?</s><b>Можно ли купить курс в рассрочку, или это харам?</b><p>Первую фразу поймут единицы. Вторая касается многих.</p></div><div class="pair" data-for="b"><s>Что общего между моим кофе и моим заказом?</s><b>Что ты теряешь, пока у тебя нет сайта?</b><p>Чужие заказы никому не интересны. Говори о зрителе, а не о себе.</p></div><div class="pair" data-for="b"><s>Здравствуйте. Сегодня поговорим на очень важную тему</s><b>Сейчас расскажу одну вещь про [тема], которая взрывает мозг</b><p>После такого хука и удара в боль можно раскрывать даже сложную тему.</p></div></div>
+  <h3>Готовые хуки: копируй и подставляй своё</h3>
+  <div class="hk" id="bank"><div data-for="s"><span>Я мусульманка в хиджабе. Муж не просил меня работать, но я захотела помочь ему сама</span><button type="button" class="cp" aria-label="Скопировать хук">Копировать</button></div><div data-for="s"><span>Мусульманка в хиджабе помогает мужу, не выходя из дома. Показываю как</span><button type="button" class="cp" aria-label="Скопировать хук">Копировать</button></div><div data-for="s"><span>Раньше я только мечтала помочь мужу. Теперь [что изменилось]</span><button type="button" class="cp" aria-label="Скопировать хук">Копировать</button></div><div data-for="s"><span>У меня было двое маленьких детей, недостроенный дом и долги</span><button type="button" class="cp" aria-label="Скопировать хук">Копировать</button></div><div data-for="b"><span>Хотел [вещь]. Вещь в магазине есть, денег у меня нет. И смотрите, что я придумал</span><button type="button" class="cp" aria-label="Скопировать хук">Копировать</button></div><div data-for="b"><span>Ребят, вот эта вещь постоянно лежала у меня в машине. А потом я понял…</span><button type="button" class="cp" aria-label="Скопировать хук">Копировать</button></div><div data-for="b"><span>Я не программист. За [срок] сделал [что] и получил [сумма]</span><button type="button" class="cp" aria-label="Скопировать хук">Копировать</button></div><div data-for="b"><span>Эти ошибки нельзя делать, если ты [профессия]</span><button type="button" class="cp" aria-label="Скопировать хук">Копировать</button></div><div><span>Как [результат], если [ситуация зрителя]?</span><button type="button" class="cp" aria-label="Скопировать хук">Копировать</button></div><div><span>[То, во что все верят] не работает. Запомните</span><button type="button" class="cp" aria-label="Скопировать хук">Копировать</button></div><div><span>Бывало у тебя такое: можешь взять деньги, но это против твоих принципов?</span><button type="button" class="cp" aria-label="Скопировать хук">Копировать</button></div><div><span>Нужно ли мусульманину [спорный вопрос]?</span><button type="button" class="cp" aria-label="Скопировать хук">Копировать</button></div></div>
+  <div class="big">Хук должен быть правдой. Если этого не было в твоей жизни, бери другой. Своих настоящих историй хватит на десятки рилсов.</div>
+</div></section>
+
+<style>
+.sec{background:var(--soft)}.sec .tag{background:var(--card)}
+.rule{display:grid;gap:8px;align-content:start}.rule p{font-size:15.5px}.rule em{font-style:normal;font-weight:700;color:var(--v)}
+.chain{display:grid;gap:10px;font-size:17px}.chain span{padding:12px 18px;border-radius:16px;background:var(--bg)}.chain i{font-style:normal;font-weight:800;color:var(--v)}
+.pr{display:grid;gap:14px}.pr pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;font:500 15px/1.55 Montserrat,sans-serif;background:var(--bg);border-radius:16px;padding:18px}
+.pr button{justify-self:start;background:#5b36d9;color:#fff}
+</style>
+<section id="tekst" class="sec"><div class="in">
+  <h2>Текст: чтобы понял пятилетний</h2>
+  <p class="lead">В Instagram заходят отдохнуть. Если над фразой надо подумать, её пролистнут.</p>
+  <div class="g2">
+    <div class="card rule"><h3>Простые слова</h3><p>«Эйчар», «мерчендайзер», «вайб-кодинг» знают не все. Замени или сразу объясни: <em>делаю сайты и приложения без знания кода</em>. Объясняй в начале, а не в конце.</p></div>
+    <div class="card rule"><h3>Без вступлений</h3><p>«В этой истории я хочу рассказать», «сегодня поговорим на важную тему» вычёркивай сразу. На этих словах зритель уже ушёл. Хорошо про это написано в книге «Пиши, сокращай».</p></div>
+    <div class="card rule"><h3>Своя история, а не чужая</h3><p>«Мать-одиночка решила найти работу…» звучит как книга о незнакомом человеке. Рассказывай от себя или говори сразу о боли зрителя. И коротко: куда пошла, что надела, во сколько пришла, не нужно.</p></div>
+    <div class="card rule"><h3>К истории привяжи пользу</h3><p>Перед каждым рилсом спроси себя: <em>почему он досмотрит до конца?</em> Дай переводчик, сайт, приём, один совет из опыта. Один, а не список из трёх посреди видео.</p></div>
+    <div class="card rule"><h3>Не цифра, а жизнь за ней</h3><p>«2 миллиона» далеки от человека. «Купили машину», «хватает на квартиру каждый месяц» понятны сразу. Люди ищут стабильность, а не разовый куш. Если цифра нужна, пиши её с нулями и один раз: <em>2 000 000</em>.</p></div>
+    <div class="card rule"><h3>Не поучай и не рекламируй</h3><p>«Многие тратят время впустую» звучит как нотация. «Есть одно решение, после которого…» звучит как реклама. И то и другое листают. Назови боль и покажи, что понимаешь её.</p></div>
+  </div>
+  <div class="card" style="display:grid;gap:16px"><h3>Связывай через «но» и «поэтому»</h3>
+    <p>С ними появляется преграда и решение, и слушать становится интересно. Без них получается просто список событий.</p>
+    <div class="chain"><span>Я не программист. <i>Поэтому</i> освоил создание сайтов без кода.</span><span>Мог просто написать: «Сделаю вам сайт». <i>Но</i> так пишут все, и на такое не отвечают.</span><span><i>Поэтому</i> я сначала сделал сайт, а потом показал его клиенту.</span></div>
+  </div>
+  <div class="card pr"><h3>Промпт: проверь сценарий перед съёмкой</h3>
+    <p>Фразы вроде «это не про статус, это про путь» сразу выдают нейросеть. Этот текст уберёт их и проверит остальное.</p>
+<pre id="prompt">Проверь мой сценарий рилса. Мой зритель: [кто он и что у него болит].
+
+1. Хук: понятен ли он за 3 секунды, попадает ли в боль зрителя? Предложи 3 варианта сильнее.
+2. Найди фразы, над которыми надо думать, и сложные слова. Замени на такие, чтобы понял пятилетний ребёнок.
+3. Убери вступления, поучения и всё, что звучит как реклама.
+4. Найди в Википедии статью о признаках текста, написанного ИИ, и убери эти признаки. Особенно обороты «это не про…, это про…».
+5. Проверь, есть ли в истории «но» и «поэтому»: преграда и решение.
+6. Проверь, есть ли польза для зрителя и один понятный призыв.
+
+Ничего не выдумывай: ни цифр, ни событий, ни отзывов. Где не хватает факта, спроси меня. Сохрани мою живую речь.
+
+Сценарий:
+[вставь текст]</pre>
+    <button type="button" data-copy="prompt">Скопировать промпт</button></div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:16px}.mini figure{margin:0;display:grid;gap:10px;font-size:14px;font-weight:600;align-content:start}
+.fr{aspect-ratio:9/15;border-radius:20px;background:linear-gradient(170deg,#a992e8,#5a3bb0);display:flex;flex-direction:column;align-items:center;padding:10px;text-align:center;color:#121019;overflow:hidden}
+.fr span{background:#fff;border-radius:8px;padding:8px;font-weight:800;font-size:clamp(15px,2vw,20px);line-height:1.25;margin:auto 0}
+.fr.bad span{font-size:9px;font-weight:500;line-height:1.3;margin:4px 0 0;padding:5px}.fr .red{color:#cf1f3a;background:none;padding:0;font-size:inherit}
+.li{list-style:none;margin:0;display:grid}ul.li:not(.card){padding:0}.li li{padding:14px 0;border-top:1px solid var(--line)}.li li:first-child{border:0;padding-top:0}.li li:last-child{padding-bottom:0}.li b{color:var(--v)}
+.ar{display:flex;flex-wrap:wrap;gap:14px;align-items:center}.ar strong{font-size:34px;color:var(--red);line-height:1.5}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="bez-lica" data-for="s"><div class="in">
+  <span class="tag w">Для сестёр</span>
+  <h2>Рилс без лица и голоса</h2>
+  <p class="lead">Здесь за тебя говорит текст на экране. Поэтому главное правило: его легко прочитать с телефона.</p>
+  <div class="two">
+    <div class="card mini">
+      <figure><div class="fr bad" aria-hidden="true"><span>В декрете я долго думала о том, как совместить материнство с доходом, и в итоге после многих попыток нашла способ, о котором хочу рассказать в этом видео, субханаллах</span></div><figcaption><span class="red">Не прочитают:</span> мелко, длинно, прижато к верху</figcaption></figure>
+      <figure><div class="fr" aria-hidden="true"><span>Я мама в декрете. <span class="red">Меня нигде не брали на работу</span></span></div><figcaption>Прочитают: крупно, коротко, на уровне глаз</figcaption></figure>
+    </div>
+    <ul class="card li">
+      <li><b>Один кадр, одна мысль.</b> Одно-два коротких предложения. Лучше больше кадров, чем мелкий шрифт.</li>
+      <li><b>Красным выделяй самое больное</b> в хуке: пару слов, не всю фразу.</li>
+      <li><b>Живые кадры лучше стоковых картинок:</b> твой стол, чай, работа, дорога, окно. Садись ближе к окну, свет через тюль самый мягкий.</li>
+      <li><b>Аурат не показываем.</b> Чтобы сразу было видно, что рилс для мусульманок, используй предметы и текст: телефон, коврик, кухню, слово «мусульманка» в хуке.</li>
+      <li><b>После хука сразу продолжай историю.</b> Если вторым кадром идут деньги и переводы, человек думает «опять реклама» и уходит.</li>
+    </ul>
+  </div>
+  <div class="g2">
+    <div class="card rule"><h3>Нашид: фоном, не поверх текста</h3><p>Спокойный, без музыки и без чётких слов: слова мешают читать. Слишком грустный или боевой отпугивает. Проверь, чтобы он не обрывался и не начинался заново посреди видео.</p></div>
+    <div class="card rule"><h3>Боли, в которых сестра узнаёт себя</h3><p>Дети, с которыми не хочется расставаться. День, в котором нет времени на себя. Желание помочь мужу. Отказ в работе из-за хиджаба. Страх: «Смогу ли я? Получится ли у меня?» Говори об этих чувствах прямо.</p></div>
+    <div class="card rule"><h3>Слово на арабском в хуке</h3><p>Если рилс для мусульман, арабская надпись останавливает взгляд среди русского текста. Пиши без огласовок и только там, где это подходит по смыслу.</p><div class="ar"><strong lang="ar" dir="rtl" id="sub">سبحان الله</strong><button type="button" class="cp" data-copy="sub">Скопировать</button></div></div>
+    <div class="card rule"><h3>Много текста или мало?</h3><p>Заранее никто не знает. Сделай пять видео с короткими фразами и быстрой сменой кадров, сравни с обычными и оставь то, что досматривают.</p></div>
+  </div>
+</div></section>
+
+<section id="kamera" data-for="b"><div class="in">
+  <span class="tag w">Для братьев</span>
+  <h2>Рилс на камеру</h2>
+  <p class="lead">Представь, что записываешь другу видео в WhatsApp. Когда человек смотрит селфи, барьер между вами уходит: с ним говорит живой человек.</p>
+  <div class="g2">
+    <div class="card rule"><h3>Селфи чаще, студия реже</h3><p>Профессиональная съёмка тоже залетает, пробуй обе. Но живые рилсы на телефон обычно собирают больше. Снимай на ходу, в машине, в кофейне. Смотри <em>в объектив</em>, а не на себя в экране.</p></div>
+    <div class="card rule"><h3>Первое слово с первой секунды</h3><p>Две секунды тишины в начале, и человек ушёл. Взгляд вниз, чтобы нажать паузу, тоже теряет зрителя. Пять минут в CapCut: вырежи паузы, эффекты не нужны.</p></div>
+    <div class="card rule"><h3>Предмет в руке сразу</h3><p>Говоришь про вещь, держи её в кадре с первой секунды: «Ребят, вот эта бутылка…» Человек остаётся, чтобы понять, что с ней не так.</p></div>
+    <div class="card rule"><h3>Звук важнее картинки</h3><p>Эхо в комнате сразу забирает просмотры. Возьми петличку или найди место без эха.</p></div>
+    <div class="card rule"><h3>Свет дневной, но не прямой</h3><p>Лучше всего утром в 8–9 часов или после Асра. Около Зухра солнце самое жёсткое: кожа блестит, ты щуришься, и это считывается как злость. Встань в тень. Дома садись к окну с тюлем.</p></div>
+    <div class="card rule"><h3>Белая стена только на селфи</h3><p>Если поставить телефон и сесть у стены, выглядит так, будто тебя заставили это сказать. Держи камеру в руке. На стол её можно ставить в кофейне, офисе или дома за работой.</p></div>
+    <div class="card rule"><h3>Вставки со стороны</h3><p>Один ноутбук крупным планом быстро надоедает. Покажи себя за работой, место, дорогу. Начал на селфи, продолжил голосом за кадром. Запись экрана без голоса не держит.</p></div>
+    <div class="card rule"><h3>Тезисы, а не заученный текст</h3><p>Разбей сценарий на мысли и говори своими словами. Если пока тяжело, читай, это нормально. Кирилл недавно перезаписывал один трёхминутный рилс минут сорок, а у него большой опыт.</p></div>
+  </div>
+  <div class="big">Образ тоже говорит. Подумай, каким тебя увидит именно твой зритель. А откуда ты родом, рассказывай там, где это часть истории, не в каждом рилсе.</div>
+</div></section>
+
+<style>
+.sl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.sl div{aspect-ratio:4/5;border-radius:20px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;background:var(--card);font-size:15px;line-height:1.4}
+.sl div:first-child{background:linear-gradient(140deg,#7d58f5,#4a27c0);color:#fff}
+.sl b{font:700 24px/1.15 Oswald,sans-serif;text-transform:uppercase}
+@media(max-width:860px){.sl{grid-template-columns:repeat(2,minmax(0,1fr))}.sl div{aspect-ratio:auto;min-height:180px;gap:14px}}
+</style>
+<section id="karusel" class="sec"><div class="in">
+  <h2>Карусель недооценивают</h2>
+  <p class="lead">Картинки, которые листают вправо. Людям привычно так читать, и для блога без лица это один из лучших форматов. Сложные темы без истории тоже неси сюда, а не в рилс.</p>
+  <div class="sl"><div><b>Хук</b>Боль крупно на первой картинке. Рисунок тоже цепляет сам по себе.</div><div><b>Усиль боль</b>Чтобы человек узнал себя и пролистнул дальше.</div><div><b>Раскрой</b>Каждая картинка ведёт к следующей. Простые слова.</div><div><b>Призыв</b>Кодовое слово или ссылка в шапке профиля.</div></div>
+  <div class="g2">
+    <div class="card rule"><h3>Первую картинку делай шире темы</h3><p>Карусель про кухню не обязана начинаться с тарелки. Боль шире: смотришь чужие сторис и чувствуешь, что у всех лучше. Сначала это, а к кухне приведи дальше.</p></div>
+    <div class="card rule"><h3>Нашид нужен и здесь</h3><p>Фоновый, без музыки и без чётких слов. Есть готовые в самом Instagram.</p></div>
+  </div>
+  <p>Бывает, что одна карусель приводит тысячи подписчиков. Но не жди этого от каждой. Пришло 20 человек, и это твои люди? <b>Это немало.</b></p>
+</div></section>
+
+<section id="prizyv"><div class="in">
+  <h2>Призыв: одно слово вместо вопроса</h2>
+  <p class="lead">Рилс приводит человека, а дальше его ведёт твой Telegram. Призыв и есть мостик между ними.</p>
+  <div class="card">
+    <div class="pair"><s>А ты что ищешь? Напиши в комментариях</s><b>Напиши слово «СТАРТ», и я пришлю первый урок</b><p>На такой вопрос не отвечают. На полезное за одно слово откликаются.</p></div>
+    <div class="pair"><s>Подписывайся, пиши, переходи, сохраняй</s><b>Переходи по ссылке в шапке профиля</b><p>Один рилс, один призыв.</p></div>
+  </div>
+  <div class="g2">
+    <div class="card rule"><h3>Описание короче самого ролика</h3><p>Сверху одна строка, о чём видео. Ниже призыв и кодовое слово. Если продолжение истории в описании, напиши об этом мелко внизу на самом видео.</p></div>
+    <div class="card rule"><h3>Осторожнее со словом «заработок»</h3><p>По нашему опыту, Instagram может плохо на него реагировать. Но и «з@работок» выглядит подозрительно. Подбери другое слово: «доход», «работа из дома», «первый клиент».</p></div>
+  </div>
+</div></section>
+
+<style>
+.mix{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.mix .card{display:grid;gap:8px;align-content:start;font-size:15px}
+@media(max-width:960px){.mix{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.mix{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="kontent" class="sec"><div class="in">
+  <h2>Чередуй четыре вида контента</h2>
+  <div class="mix">
+    <div class="card"><h3>Личный</h3>История из жизни, просто разговор. Человек привыкает к тебе.</div>
+    <div class="card"><h3>Экспертный</h3>Опыт, ошибки, разборы. Просмотров меньше, и это нормально. Зато по нему решают, доверять ли тебе.</div>
+    <div class="card"><h3>Хайповый</h3>Новость из твоей темы и твой взгляд на неё. Приводит новых людей.</div>
+    <div class="card"><h3>Продающий</h3>Боль, твой путь и призыв за кодовым словом.</div>
+  </div>
+  <div class="big">Один человек набрал 200&nbsp;000 подписчиков за полгода на одном хайпе. Экспертного почти не было, поэтому зарабатывает он мало. Не повторяй эту ошибку.</div>
+  <div class="g2">
+    <div class="card rule"><h3>Не знаешь, о чём снимать?</h3><p>Посмотри, какие темы сейчас залетают у других в твоей нише. Возьми тему, расскажи по-своему и только то, в чём уверен. Обсуждай новости, а не людей: ставить диагнозы блогерам поимённо некрасиво.</p></div>
+    <div class="card rule"><h3>Реши, для кого этот рилс</h3><p>Клиенту, который закажет услугу, и ученику, который придёт учиться, больно от разного. Один рилс говорит с одним из них. Но хук бери пошире: про рассрочку посмотрят многие, про условия одной ученицы единицы.</p></div>
+  </div>
+</div></section>
+
+<section id="itog"><div class="in">
+  <h2>Это песочница</h2>
+  <p class="lead">Построил одну фигурку, потом другую. Каждый рилс это проверка, а не экзамен. Никто заранее не знает, что залетит, и мы тоже.</p>
+  <div class="g2">
+    <div class="card"><h3 style="margin-bottom:16px">Залетело</h3><ul class="li"><li><b>Повтори хук</b> через несколько видео, с другой темой.</li><li><b>Переделай сам рилс:</b> поменяй часть картинок, чуть измени длину и выложи в пробный.</li><li><b>Смотри на пересылки.</b> Если рилс отправляют друзьям, человек узнал в нём себя или близкого.</li></ul></div>
+    <div class="card"><h3 style="margin-bottom:16px">Не залетело</h3><ul class="li"><li><b>Сравни с прошлыми.</b> Шрифт мельче? Хук сложнее? Начал с истории вместо боли?</li><li><b>Поменяй что-то одно</b> и попробуй снова.</li><li><b>Хочешь удалить? Удаляй спокойно.</b> У всех такое бывает.</li></ul></div>
+  </div>
+  <p>Отписки будут всегда. У Кирилла около 487&nbsp;000 подписчиков, и каждый день примерно тысяча уходит и тысяча приходит. Не жди идеального видео: набивай опыт и бей в одну точку.</p>
+</div></section>
+
+<style>
+.ck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
+.ck label{display:flex;gap:14px;align-items:flex-start;background:#ffffff14;border-radius:16px;padding:14px 16px;cursor:pointer;color:#fff}
+.ck input{appearance:none;flex:none;width:26px;height:26px;margin:0;border:2.5px solid #b9a3ff;border-radius:8px;cursor:pointer}
+.ck input:checked{background:#b9a3ff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10l4 4 8-9' fill='none' stroke='%2312072f' stroke-width='3'/%3E%3C/svg%3E")}
+.ck label:has(:checked){opacity:.65}
+#chek{background:#12072f;color:#fff}#chek .lead{color:#d3c6ff}
+.ft{display:flex;flex-wrap:wrap;gap:16px;align-items:center}.ft button{background:#fff;color:#4a27c0}.ft b{font-size:18px}
+.end{font:600 clamp(22px,3.4vw,30px)/1.3 Oswald,sans-serif;color:#c9b6ff;max-width:none}
+@media(max-width:760px){.ck{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="chek"><div class="in">
+  <h2>Чек-лист перед публикацией</h2>
+  <p class="lead">Пройди по нему с каждым рилсом. Отметки сохраняются в твоём браузере.</p>
+  <div class="ck" id="ck"><label><input type="checkbox" id="h1"><span>Хук понятен за три секунды и бьёт в боль зрителя</span></label><label><input type="checkbox" id="h2"><span>Нет вступления, поучения и рекламного тона</span></label><label><input type="checkbox" id="h3"><span>Каждое слово понял бы пятилетний</span></label><label><input type="checkbox" id="h4"><span>Есть преграда и решение: «но» и «поэтому»</span></label><label><input type="checkbox" id="h5"><span>Есть польза: понятно, зачем досматривать</span></label><label><input type="checkbox" id="h6"><span>История и цифры настоящие, цифра не повторяется</span></label><label><input type="checkbox" id="h7"><span>Один призыв: кодовое слово или шапка профиля</span></label><label><input type="checkbox" id="h8"><span>Описание короче ролика</span></label><label><input type="checkbox" id="h9"><span>На обложке видно всё название, его не обрезало в сетке</span></label><label data-for="s"><input type="checkbox" id="s1"><span>Шрифт крупный, читается с телефона без усилий</span></label><label data-for="s"><input type="checkbox" id="s2"><span>В кадре одна мысль, важные слова выделены красным</span></label><label data-for="s"><input type="checkbox" id="s3"><span>Нашид фоновый, без чётких слов, не обрывается</span></label><label data-for="s"><input type="checkbox" id="s4"><span>Аурат не виден ни в одном кадре</span></label><label data-for="b"><input type="checkbox" id="b1"><span>Первое слово звучит сразу, паузы вырезаны</span></label><label data-for="b"><input type="checkbox" id="b2"><span>Взгляд в объектив, лицо не щурится от солнца</span></label><label data-for="b"><input type="checkbox" id="b3"><span>Звук чистый, без эха</span></label><label data-for="b"><input type="checkbox" id="b4"><span>Есть вставки со стороны, а не один ноутбук</span></label></div>
+  <div class="ft"><b id="cnt" aria-live="polite"></b><button type="button" id="rst" hidden>Новый рилс, сбросить отметки</button></div>
+  <p class="end">Бери и делай. Пусть Аллах даст баракат в твоих делах.</p>
+</div></section>
+
+<script>
+// Всё важное работает без этого скрипта: он только копирует, считает и запоминает.
+(function(){
+var d=document;function $(i){return d.getElementById(i)}
+function load(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var done=load('reels-memo-check')||{},boxes=[].slice.call(d.querySelectorAll('#ck input')),who=['ws','wb','wa'];
+function count(){var skip=$('ws').checked?'b':$('wb').checked?'s':'',n=0,all=0;boxes.forEach(function(b){if(skip&&b.parentNode.getAttribute('data-for')===skip)return;all++;if(b.checked)n++});$('cnt').textContent='Готово '+n+' из '+all}
+boxes.forEach(function(b){b.checked=!!done[b.id];b.addEventListener('change',function(){done[b.id]=b.checked;save('reels-memo-check',done);count()})});
+$('rst').hidden=false;
+$('rst').addEventListener('click',function(){done={};save('reels-memo-check',done);boxes.forEach(function(b){b.checked=false});count()});
+function fromHash(){var i={'#sestry':'ws','#bratya':'wb'}[location.hash];if(i)$(i).checked=true;return i}
+if(!fromHash()){var s={s:'ws',b:'wb'}[load('reels-memo-who')];if(s)$(s).checked=true}
+who.forEach(function(i){$(i).addEventListener('change',function(){save('reels-memo-who',{ws:'s',wb:'b',wa:'all'}[i]);count()})});
+window.addEventListener('hashchange',function(){fromHash();count()});count();
+function say(b,m){if(!b._t)b._t=b.textContent;b.textContent=m;clearTimeout(b._q);b._q=setTimeout(function(){b.textContent=b._t},1600)}
+function old(b,el){var r=d.createRange(),s=window.getSelection(),ok=false;r.selectNodeContents(el);s.removeAllRanges();s.addRange(r);try{ok=d.execCommand('copy')}catch(e){}if(ok)s.removeAllRanges();say(b,ok?'Готово':'Выделено')}
+[].slice.call(d.querySelectorAll('.cp,[data-copy]')).forEach(function(b){b.addEventListener('click',function(){var el=b.getAttribute('data-copy')?$(b.getAttribute('data-copy')):b.previousElementSibling;
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(el.textContent).then(function(){say(b,'Готово')},function(){old(b,el)});else old(b,el)})});
+})();
+</script>
+</body>
+</html>
