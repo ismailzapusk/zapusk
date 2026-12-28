@@ -42,14 +42,14 @@ header{border-bottom:1px solid var(--line);padding:20px max(5vw,20px);font:600 1
 .st b.n{display:block;font-size:22px}.st span{font-size:14px;color:var(--mut)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:center;margin-bottom:8px}
 .hero img{display:block;width:100%;height:auto;mix-blend-mode:lighten;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}
-@media(max-width:700px){.sky.top{padding-top:0}.hero{grid-template-columns:minmax(0,1fr);gap:0}.hero img{order:-1;width:auto;height:270px;margin:0 auto -18px}}
+@media(max-width:700px){.sky.top{padding-top:0}.hero{grid-template-columns:minmax(0,1fr);gap:0}.ph{order:-1;width:216px;margin:0 auto -18px}}
 .own .pick{display:none}#ownp{display:none}.own #ownp{display:block}#ownp b{display:block;font-size:clamp(26px,7vw,40px)}
 </style>
 <header>Исмаил Мустабиров</header>
 <section class="sky top"><div id="top">
 <div class="hero"><div><h1>Сколько стоит один день личного обучения</h1>
 <p style="margin-bottom:26px">Обучение идёт целый год. Посмотри, сколько это выходит в день и когда окупится.</p></div>
-<img src="ismail.jpg" width="704" height="880" alt="Исмаил Мустабиров"></div>
+<div class="ph"><img src="ismail.jpg" width="704" height="880" alt="Исмаил Мустабиров"><div class="fog" aria-hidden="true"><i></i><i></i><i></i></div></div></div>
 <div class="st"><div><b class="n">8+</b><span>лет в онлайн-бизнесе</span></div><div><b class="n">50+ млн&nbsp;₽</b><span>за один запуск</span></div><div><b class="n">4&nbsp;000+</b><span>учеников</span></div></div>
 <div id="ownp">Твоя цена за год<b class="n" id="ownv"></b></div>
 <div class="pick"><p style="margin:0 0 14px;color:var(--ink);font-weight:600">Нажми свою цену за год</p>
@@ -220,4 +220,62 @@ $('waits').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(
 $('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);$('msg').textContent='Скопировано. Вставь в сообщение.'}catch{$('msg').textContent=text}});
 calc();
 }</script>
+<style>
+/* Анимации: фото в тумане, цифры из точек, столбики */
+html,section{overflow-x:clip}
+.ph{position:relative}
+.fog{position:absolute;inset:-4% -14%;pointer-events:none;opacity:0}
+.fog i{position:absolute;width:78%;height:48%;border-radius:50%;background:radial-gradient(closest-side,rgba(190,208,255,.22),rgba(190,208,255,.07) 60%,transparent);animation:mist 9s ease-in-out infinite alternate}
+.fog i:nth-child(1){left:2%;top:6%}.fog i:nth-child(2){left:30%;top:30%;animation-duration:12s;animation-delay:-5s}.fog i:nth-child(3){left:0;top:50%;animation-duration:10s;animation-delay:-7s}
+@keyframes mist{from{transform:translate(-8%,5%)}to{transform:translate(14%,-7%) scale(1.2)}}
+.dots{position:absolute;pointer-events:none}
+#day{background-size:200% 100%;animation:flow 7s ease-in-out infinite alternate}
+@keyframes flow{to{background-position:60% 0}}
+#bars.w i{transform:scaleY(0)}#bars i{transform-origin:bottom}#bars.go i{animation:grow .8s cubic-bezier(.2,.8,.3,1) both}
+@keyframes grow{from{transform:scaleY(0)}}
+</style>
+<script>{
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&window.IntersectionObserver){
+const cl=x=>Math.max(0,Math.min(1,x)),ss=(a,b,x)=>{const t=cl((x-a)/(b-a));return t*t*(3-2*t)},$=i=>document.getElementById(i);
+// Фото проявляется при входе и растворяется при прокрутке
+const ph=document.querySelector('.ph'),im=ph.querySelector('img'),fog=ph.querySelector('.fog');let t0=0,q=0;
+const pic=()=>{q=0;const r=ph.getBoundingClientRect(),a=t0?ss(0,1,(performance.now()-t0)/1800):0,o=1-ss(.25,.95,r.bottom/r.height),v=a*(1-o);
+ im.style.opacity=v.toFixed(3);im.style.filter=v>.995?'none':`blur(${((1-a)*14+o*14).toFixed(1)}px)`;im.style.transform=`scale(${(1+.07*(1-a)+.08*o).toFixed(3)})`;
+ fog.style.opacity=(.15+.85*Math.sin(Math.PI*cl(v))).toFixed(3);if(a<1)ask()};
+const ask=()=>{if(!q)q=requestAnimationFrame(pic)};
+im.style.opacity=0;const go=()=>{if(!t0){t0=performance.now();ask()}};im.complete?go():(im.onload=im.onerror=go);
+addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);
+// Цифры собираются из точек, а при уходе с экрана рассыпаются
+const C=[[223,232,255],[91,139,255],[154,123,255]],col=u=>{const k=u<.45?u/.45:(u-.45)/.55,a=C[u<.45?0:1],b=C[u<.45?1:2];return`rgb(${a.map((v,i)=>v+(b[i]-v)*k|0)})`};
+const D=Math.min(2,devicePixelRatio||1),X=44,Y=60;
+function swarm(el){
+ const cv=document.createElement('canvas'),g=cv.getContext('2d');cv.className='dots';cv.setAttribute('aria-hidden','true');el.parentNode.style.position='relative';el.after(cv);
+ let P=[],on=false,raf=0,st=0,dur=1,mode='',txt='',W=0,H=0,sz=2;
+ const show=o=>{el.style.opacity=o};
+ const pts=()=>{const cs=getComputedStyle(el),fs=parseFloat(cs.fontSize),w=el.offsetWidth,h=el.offsetHeight;if(!w||!el.textContent||h>fs*1.7)return null;
+  W=w+2*X;H=h+2*Y;cv.style.cssText=`left:${el.offsetLeft-X}px;top:${el.offsetTop-Y}px;width:${W}px;height:${H}px`;cv.width=W*D;cv.height=H*D;
+  const c=document.createElement('canvas');c.width=w;c.height=h;const o=c.getContext('2d',{willReadFrequently:true});o.font=`${cs.fontWeight} ${fs}px ${cs.fontFamily}`;
+  const m=o.measureText('0'),y=h/2+((m.fontBoundingBoxAscent||fs)-(m.fontBoundingBoxDescent||fs*.25))/2,ls=parseFloat(cs.letterSpacing)||0;let x=0;for(const ch of el.textContent){o.fillText(ch,x,y);x+=o.measureText(ch).width+ls}
+  const d=o.getImageData(0,0,w,h).data,s=fs>70?4:fs>45?3:2,A=[];sz=s*.4;for(let j=s/2|0;j<h;j+=s)for(let i=s/2|0;i<w;i+=s)if(d[(j*w+i)*4+3]>110)A.push([i+X,j+Y,col(i/w)]);return A};
+ const far=(x,y)=>{const a=Math.random()*6.283,r=30+Math.random()*110;return[x+Math.cos(a)*r*1.5,y+Math.sin(a)*r*.7]};
+ const run=(m,ms)=>{mode=m;dur=ms;st=performance.now();if(!raf)raf=requestAnimationFrame(tick)};
+ const build=()=>{const A=pts();if(!A){P=[];cancelAnimationFrame(raf);raf=0;g.clearRect(0,0,cv.width,cv.height);show(1);return false}
+  const old=P;P=A.map(([x,y,c],i)=>{const k=old.length?old[Math.random()*old.length|0]:null,[a,b]=k?[k.x,k.y]:far(x,y);return{a,b,x:a,y:b,tx:x,ty:y,c,d:Math.random()*.35,f:!k}});return true};
+ const tick=now=>{raf=0;const p=cl((now-st)/dur),out=mode==='out';g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);
+  const fade=out?1:1-ss(.86,1,p);show(out?0:ss(.8,.95,p));
+  for(const e of P){const u=cl((p-e.d)/(1-.35-.12)),k=out?u*u:1-(1-u)**3;
+   e.x=e.a+(e.tx-e.a)*k;e.y=e.b+(e.ty-e.b)*k+Math.sin(k*3.14)*(e.d-.17)*50;
+   g.globalAlpha=fade*(out?1-u:e.f?Math.min(1,u*2.5):1);g.fillStyle=e.c;g.beginPath();g.arc(e.x,e.y,sz,0,6.283);g.fill()}
+  if(p<1)raf=requestAnimationFrame(tick);else g.clearRect(0,0,W,H)};
+ const enter=()=>{on=true;P=[];txt=el.textContent;if(build()){show(0);run('in',1700)}};
+ const leave=()=>{on=false;if(!P.length)return;for(const e of P){e.a=e.x;e.b=e.y;[e.tx,e.ty]=far(e.x,e.y)}show(0);run('out',800)};
+ new IntersectionObserver(([e])=>{if(e.isIntersecting!==on)e.isIntersecting?enter():leave()},{rootMargin:'-5% 0px -8% 0px',threshold:.5}).observe(el);
+ new MutationObserver(()=>{if(!on||el.textContent===txt)return;txt=el.textContent;if(build()){show(0);run('in',650)}}).observe(el,{childList:true,characterData:true,subtree:true});
+ let w0=innerWidth;addEventListener('resize',()=>{if(innerWidth===w0)return;w0=innerWidth;if(on&&build()){show(0);run('in',650)}});
+}
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>['day','need','mult','lost'].forEach(i=>swarm($(i))));
+// Столбики вырастают, когда до них долистали
+const B=$('bars');let bt;B.classList.add('w');
+new IntersectionObserver(([e])=>{clearTimeout(bt);if(e.isIntersecting){if(!B.classList.contains('w'))return;[...B.children].forEach((b,i)=>b.style.animationDelay=i*55+'ms');B.classList.replace('w','go');bt=setTimeout(()=>B.classList.remove('go'),1700)}else if(e.intersectionRatio===0){B.classList.remove('go');B.classList.add('w')}},{threshold:[0,.35]}).observe(B);
+}}</script>
 </body></html>
