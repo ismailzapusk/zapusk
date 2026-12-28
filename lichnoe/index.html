@@ -156,7 +156,7 @@ b.big{display:block;font-size:clamp(40px,12vw,84px)!important;margin-top:28px;ba
 </style>
 <section class="sky end"><div>
 <h2>Посчитал? Напиши мне слово «ЛИЧНОЕ»</h2>
-<p>Твои цифры подставятся в сообщение сами. Вместе честно посмотрим, подходит тебе это или нет.</p>
+<p>Цифры, которые ты выберешь, подставятся в сообщение сами. Вместе честно посмотрим, подходит тебе это или нет.</p>
 <a class="tg silver" id="go" href="https://t.me/ismamst" target="_blank" rel="noopener">Хочу разобрать свои цифры с Исмаилом</a>
 <button class="tg" id="copy">Скопировать мой расчёт</button>
 <p style="font-size:15px">Если сообщение в Telegram открылось пустым, скопируй расчёт и вставь: <a style="color:var(--sky)" href="https://t.me/ismamst" target="_blank" rel="noopener">@ismamst</a></p>
@@ -168,7 +168,7 @@ const f=n=>Math.round(n).toLocaleString('ru-RU').replace(/\s/g,'\u00a0'),r=n=>f(
 const num=i=>+$(i).value.replace(/\D/g,'').slice(0,9);
 const w=(n,a,b,c)=>{const d=n%10,h=n%100;return d==1&&h!=11?a:d>1&&d<5&&(h<12||h>14)?b:c};
 $('prices').innerHTML=P.map(p=>`<button type="button" data-p="${p}">${f(p)}</button>`).join('');
-let text='',wait=3;
+let text='',wait=3;const T=new Set();
 // Личная ссылка: ?p=450000 сразу ставит цену человека и прячет выбор
 const own=+(new URLSearchParams(location.search).get('p')||'').replace(/\D/g,'').slice(0,9);
 if(own){$('price').value=f(own);$('ownv').textContent=r(own);$('top').classList.add('own')}
@@ -185,7 +185,13 @@ function more(p,c,s){
  $('lost').textContent=sum?r(sum):'';
  $('lostt').textContent=sum?`Это ${f(n)} ${w(n,'продажа','продажи','продаж')}, которые можно было бы сделать за это время. Считаю по твоим же цифрам, чек ${r(c)} и ${f(s)} ${w(s,'новая продажа','новые продажи','новых продаж')} в месяц.`:'Впиши выше свой чек и сколько продаж хочешь добавить.';
  $('step').textContent=!p?'':own||!P.includes(p)?`И цена обучения растёт ступенями по ${r(1e5)}. Каждая ступень это ещё ${r(1e5/12)} в месяц за то же самое обучение.`:`И цена растёт ступенями. Следующая ступень ${r(p+1e5)}, это ещё ${r(1e5/12)} в месяц за то же самое обучение.`;
- if(g)text+=` Цель на один запуск: ${r(g)}.`;
+ // В сообщение идёт только то, что человек выбрал или вписал сам
+ const hp=p&&(own||T.has('price')),hc=c&&T.has('check'),hs=s&&T.has('sales'),n1=c?Math.ceil(p/c):0,m1=s?Math.ceil(n1/s):0;
+ text='ЛИЧНОЕ. '+(hp?`Моя цена ${r(p)} за год, это ${r(p/12)} в месяц и ${r(p/365)} в день.`:'Хочу узнать про личное обучение.');
+ if(hc)text+=` Мой чек ${r(c)}.`;
+ if(hs)text+=` Хочу добавить продаж в месяц: ${f(s)}.`;
+ if(hp&&hc)text+=` Окупится за ${f(n1)} ${w(n1,'продажу','продажи','продаж')}`+(hs&&m1<=12?`, это ${m1} ${w(m1,'месяц','месяца','месяцев')}.`:'.');
+ if(g&&T.has('goal'))text+=` Цель на один запуск ${r(g)}.`;
  $('go').href=$('go2').href='https://t.me/ismamst?text='+encodeURIComponent(text.replace(/\u00a0/g,' '));
 }
 function calc(){main();more(num('price'),num('check'),num('sales'))}
@@ -207,7 +213,7 @@ function main(){
  $('bars').innerHTML=Array.from({length:12},(_,i)=>`<i class="${(i+1)*c*s>=p?'ok':''}" style="height:${(i+1)*c*s/top*100}%"></i>`).join('');
  $('key').textContent=`Столбики показывают, как копится сумма новых продаж. За год выходит ${r(12*c*s)}.`+(m<=12?' Синим светятся месяцы, когда обучение уже окупилось.':'');
 }
-for(const i of['price','check','sales','goal'])$(i).addEventListener('input',()=>{const e=$(i),v=num(i);e.value=v?f(v):'';calc()});
+for(const i of['price','check','sales','goal'])$(i).addEventListener('input',()=>{T.add(i);const e=$(i),v=num(i);e.value=v?f(v):'';calc()});
 $('prices').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){$('price').value=f(+b.dataset.p);$('price').dispatchEvent(new Event('input',{bubbles:true}))}});
 $('goals').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){$('goal').value=f(+b.dataset.g);$('goal').dispatchEvent(new Event('input',{bubbles:true}))}});
 $('waits').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b){wait=+b.dataset.w;calc()}});
